@@ -1,0 +1,433 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agropet Família | Tudo para o seu Pet</title>
+    <meta name="description" content="Venda de animais vivos, rações, alimentos, brinquedos e acessórios para seu pet.">
+    
+    <!-- Tailwind CSS para Estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons para Ícones -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração de Cores Personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#e0f2fe',
+                            DEFAULT: '#0ea5e9', // Azul Céu (Confiança)
+                            dark: '#0284c7',
+                        },
+                        accent: {
+                            light: '#ffedd5',
+                            DEFAULT: '#f97316', // Laranja (Energia e Ação)
+                            dark: '#ea580c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'], // Fonte mais arredondada para títulos
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos Customizados para Animações -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Animações de Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efeito de flutuação suave */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Filtro de Galeria */
+        .gallery-item {
+            transition: all 0.4s ease;
+        }
+        .gallery-item.hidden-item {
+            opacity: 0;
+            transform: scale(0.8);
+            position: absolute;
+            pointer-events: none;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5517997489908" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group flex items-center justify-center">
+        <i class="ph-fill ph-whatsapp text-3xl"></i>
+        <span class="absolute right-full mr-3 bg-white text-slate-800 px-3 py-1 rounded-lg shadow-md text-sm font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            Fale conosco!
+        </span>
+    </a>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-brand font-display text-2xl font-bold">
+                <i class="ph-fill ph-paw-print text-accent text-3xl"></i>
+                Agropet Família
+            </a>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                <a href="#inicio" class="hover:text-brand transition-colors">Início</a>
+                <a href="#sobre" class="hover:text-brand transition-colors">Sobre Nós</a>
+                <a href="#produtos" class="hover:text-brand transition-colors">Nossos Produtos</a>
+                <a href="#contato" class="bg-accent hover:bg-accent-dark text-white px-6 py-2 rounded-full transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Contato
+                </a>
+            </div>
+
+            <!-- Menu Mobile Button -->
+            <button class="md:hidden text-2xl text-slate-700" onclick="toggleMenu()">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-lg border-t border-slate-100 flex flex-col p-4 gap-4 md:hidden">
+            <a href="#inicio" class="p-2 hover:bg-brand-light rounded text-brand-dark font-medium" onclick="toggleMenu()">Início</a>
+            <a href="#sobre" class="p-2 hover:bg-brand-light rounded text-brand-dark font-medium" onclick="toggleMenu()">Sobre Nós</a>
+            <a href="#produtos" class="p-2 hover:bg-brand-light rounded text-brand-dark font-medium" onclick="toggleMenu()">Nossos Produtos</a>
+            <a href="#contato" class="p-2 bg-accent text-white rounded text-center font-medium" onclick="toggleMenu()">Contato</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Fundo Decorativo -->
+        <div class="absolute top-0 left-0 w-full h-full bg-brand-light/40 -z-10"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 -left-20 w-72 h-72 bg-accent/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-12">
+            <div class="flex-1 text-center lg:text-left z-10 reveal">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-light text-brand-dark font-semibold text-sm mb-4">
+                    🐶 O paraíso do seu pet está aqui!
+                </span>
+                <h1 class="text-4xl lg:text-6xl font-bold text-slate-800 leading-tight mb-6">
+                    Alegria, saúde e <span class="text-brand">muito amor</span> para sua família.
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                    Especialistas em animais vivos, rações de alta qualidade, brinquedos e acessórios para garantir o bem-estar do seu melhor amigo.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#produtos" class="w-full sm:w-auto bg-brand hover:bg-brand-dark text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        Ver Produtos <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="w-full sm:w-auto bg-white border-2 border-slate-200 hover:border-accent text-slate-700 hover:text-accent px-8 py-3 rounded-full font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="ph-fill ph-whatsapp text-xl"></i> Atendimento
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative reveal float-anim">
+                <!-- Imagem Representativa (Substituível via Unsplash) -->
+                <div class="relative rounded-3xl overflow-hidden border-8 border-white shadow-2xl z-10 bg-brand-light aspect-square md:aspect-[4/3] flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cachorro feliz" class="object-cover w-full h-full" />
+                </div>
+                <!-- Decorações em volta da imagem -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-3">
+                    <div class="bg-accent-light text-accent p-3 rounded-full">
+                        <i class="ph-fill ph-heart text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">Feito com Amor</p>
+                        <p class="text-xs text-slate-500">Para o seu pet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que oferecemos (Destaques) -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Tudo em um só lugar</h2>
+                <p class="text-slate-600">Na Agropet Família, você encontra desde o seu novo companheiro até tudo que ele precisará para ter uma vida longa, saudável e divertida.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group reveal">
+                    <div class="w-16 h-16 bg-brand-light text-brand rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-cat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Animais Vivos</h3>
+                    <p class="text-slate-600">Comercializamos animais saudáveis e bem cuidados, prontos para levar alegria para a sua casa.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-accent-light text-accent rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-bone"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Rações e Alimentos</h3>
+                    <p class="text-slate-600">As melhores marcas do mercado para garantir a nutrição ideal de cães, gatos, aves, peixes e muito mais.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-tennis-ball"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Brinquedos & Acessórios</h3>
+                    <p class="text-slate-600">Caminhas confortáveis, coleiras estilizadas, brinquedos interativos e tudo para o lazer do seu pet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Produtos Interativa -->
+    <section id="produtos" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Conheça Nossos Produtos</h2>
+                <p class="text-slate-600">Filtre as categorias abaixo para explorar o que temos a oferecer.</p>
+            </div>
+
+            <!-- Botões de Filtro -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 reveal">
+                <button class="filter-btn active px-6 py-2 rounded-full font-medium transition-all bg-brand text-white shadow-md" data-filter="all">Todos</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-slate-100 shadow-sm border border-slate-200" data-filter="animais">Animais Vivos</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-slate-100 shadow-sm border border-slate-200" data-filter="racoes">Rações</button>
+                <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all bg-white text-slate-600 hover:bg-slate-100 shadow-sm border border-slate-200" data-filter="acessorios">Acessórios</button>
+            </div>
+
+            <!-- Galeria de Produtos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative" id="gallery">
+                
+                <!-- Item: Animal -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="animais">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gato" class="object-cover w-full h-full hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-2 left-2 bg-brand text-white text-xs font-bold px-2 py-1 rounded">Venda Viva</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Gatos Filhotes</h4>
+                    <p class="text-sm text-slate-500 mb-3">Dóceis e vermifugados</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Consultar</a>
+                </div>
+
+                <!-- Item: Ração -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="racoes">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-orange-50 flex items-center justify-center p-6 relative">
+                        <i class="ph-duotone ph-package text-6xl text-orange-400"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Ração Premium Cães</h4>
+                    <p class="text-sm text-slate-500 mb-3">Sacos de 1kg a 15kg</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Pedir agora</a>
+                </div>
+
+                <!-- Item: Acessório -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="acessorios">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-purple-50 flex items-center justify-center relative">
+                        <i class="ph-duotone ph-baseball text-6xl text-purple-400"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Brinquedos Interativos</h4>
+                    <p class="text-sm text-slate-500 mb-3">Bolinhas, cordas e mais</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Ver catálogo</a>
+                </div>
+
+                <!-- Item: Animal 2 -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="animais">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1552728089-571eb144586f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pássaro" class="object-cover w-full h-full hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-2 left-2 bg-brand text-white text-xs font-bold px-2 py-1 rounded">Venda Viva</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Aves Ornamentais</h4>
+                    <p class="text-sm text-slate-500 mb-3">Calopsitas, Periquitos</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Consultar</a>
+                </div>
+
+                <!-- Item: Ração 2 -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="racoes">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-yellow-50 flex items-center justify-center p-6 relative">
+                        <i class="ph-duotone ph-bowl-food text-6xl text-yellow-500"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Petiscos e Sachês</h4>
+                    <p class="text-sm text-slate-500 mb-3">Para cães e gatos</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Pedir agora</a>
+                </div>
+
+                <!-- Item: Acessório 2 -->
+                <div class="gallery-item bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-xl transition-all" data-category="acessorios">
+                    <div class="aspect-square rounded-xl overflow-hidden mb-4 bg-green-50 flex items-center justify-center relative">
+                        <i class="ph-duotone ph-house-line text-6xl text-green-500"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-800">Caminhas e Casinhas</h4>
+                    <p class="text-sm text-slate-500 mb-3">Vários tamanhos</p>
+                    <a href="https://wa.me/5517997489908" target="_blank" class="block w-full text-center bg-brand-light text-brand hover:bg-brand hover:text-white font-medium py-2 rounded-lg transition-colors">Ver modelos</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato e Footer -->
+    <footer id="contato" class="bg-slate-900 text-slate-300 pt-20 pb-10 border-t-8 border-brand">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Sobre -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 text-white font-display text-2xl font-bold mb-6">
+                        <i class="ph-fill ph-paw-print text-accent text-3xl"></i>
+                        Agropet Família
+                    </a>
+                    <p class="text-slate-400 mb-6">
+                        Sua loja de confiança para animais vivos, rações e acessórios. Cuidando da sua família com qualidade e dedicação.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand hover:text-white transition-colors">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand hover:text-white transition-colors">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contatos -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6 font-display">Fale Conosco</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-whatsapp text-accent mt-1 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-slate-400">WhatsApp / Telefone</p>
+                                <a href="https://wa.me/5517997489908" target="_blank" class="text-white hover:text-accent transition-colors font-medium">(17) 99748-9908</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-envelope-simple text-brand mt-1 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-slate-400">E-mail</p>
+                                <a href="mailto:agropetfamilia.contato@gmail.com" class="text-white hover:text-brand transition-colors font-medium break-all">agropetfamilia.contato@gmail.com</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Informações -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6 font-display">Informações da Loja</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-identification-card text-slate-400 mt-1 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-slate-400">CNPJ</p>
+                                <p class="text-white font-medium">47.507.508/0001-44</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-clock text-slate-400 mt-1 text-xl"></i>
+                            <div>
+                                <p class="text-sm text-slate-400">Horário de Atendimento</p>
+                                <p class="text-white font-medium">Seg a Sex: 08h às 18h<br>Sáb: 08h às 13h</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+                <p>&copy; 2026 Agropet Família. Todos os direitos reservados.</p>
+                <p>Criado com dedicação para o seu pet.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Vanilla para Interatividade -->
+    <script>
+        // 1. Menu Mobile Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 2. Animações de Scroll (Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Chama uma vez no carregamento
+
+        // 3. Filtro da Galeria de Produtos
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover classe ativa de todos os botões
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-600');
+                });
+                
+                // Adicionar classe ativa no botão clicado
+                btn.classList.remove('bg-white', 'text-slate-600');
+                btn.classList.add('bg-brand', 'text-white');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden-item');
+                        // Um pequeno truque para re-animar
+                        item.style.position = 'relative';
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+```
